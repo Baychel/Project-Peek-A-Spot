@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peek-A-Spot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>Peek-A-Spot</h1>
+            <p>A peek at live study room availability</p>
+	    <button id="refreshButton" class="refresh-button">Refresh</button>   
+        </header>	
+	<section>
+	    <div id="room-grid" class="room-grid"></div>
+	</section>
+
+	<section class="info-section">
+	  <h2>Sensor and Room Information</h2>
+
+	  <h3>Study Room Policy Reminder</h3>
+	    <p>
+	      As per the university's study room policy, study rooms cannot be "claimed."
+	      The university is not responsible for any personal items left unattended in study rooms.
+	      If a room is unoccupied but appears to be "clamed" for more than 30 minutes,
+	      the room can be locked by calling the number posted on the door.
+	    </p>
+	    <p>
+	      Peek-A-Spot displays a "Last Occupied" time so students can estimate whether a
+	      room has been empty for 30 minutes. Students may use this information as they
+	      please when deciding whether a room is available.
+	    </p>
+
+	  <h3>Sensor Limitations</h3>
+	    <p>
+	      Peek-A-Spot uses low-resolution thermal sensors to estimate room occupancy.
+	      Laptops, focused sunlight, hot drinks, or other warm objects may cause a
+	      false occupied reading.
+	    </p>
+
+	  <h3>Room-Specific Notes</h3>
+	  <ul>
+	    <li>
+	      <strong>LSC 256:</strong> The sensor may have difficulty detecting someone
+	      standing at the chalkboard due to distance.
+	    </li>
+	    <li>
+	      <strong>LSC 205C:</strong> The sensor can only reliably detect people sitting
+	      at the table closest to it. The second table attached at the end is outside
+	      of the sensor's range.
+	    </li>
+	    <li>
+	      <strong>LSC 406C:</strong> The sensor is angled carefully for the current layout (5/9/2026),
+	      but furniture is often moved in this room. Detection may vary depending on seating position.
+	    </li>
+	  </ul>
+
+	  <p>
+	    If you plan to sit or work outside of the sensor's range, please give the sensor a quick 5-second
+	    wave within range every 25 minutes so the website can update accurately.
+	  </p>
+	</section>
+
+	<section class="about-section">
+	    <h2>About</h2>
+	    <p>
+		Peek-A-Spot is a study room availability project focused on helping students quickly check 
+		whether a room is occupied or available. The system is designed to display simple 
+		room status information along with the most recent update time.
+	    </p>
+	    <p><strong>Created by:</strong> Lailah Merai</p>
+	    <p><strong> Contact me here:</strong> laylymerai@gmail.com</p>
+	</section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
